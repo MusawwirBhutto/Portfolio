@@ -72,7 +72,7 @@ export default function ProjectShowcase() {
     <section
       id="projects"
       ref={targetRef}
-      className="relative min-h-[300vh] bg-neutral-950"
+      className="relative min-h-[300vh] bg-transparent"
     >
       {/* ── Sticky Viewport Container ── */}
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
@@ -164,10 +164,8 @@ export default function ProjectShowcase() {
                         fill
                         sizes="(max-width: 768px) 100vw, 60vw"
                         priority={index === 0}
-                        className="object-cover object-center transition-transform duration-700 hover:scale-105"
+                        className="object-cover object-center transition-transform duration-700 hover:scale-105 [mask-image:linear-gradient(to_top,transparent_0%,black_40%)] [-webkit-mask-image:linear-gradient(to_top,transparent_0%,black_40%)] md:[mask-image:linear-gradient(to_right,transparent_0%,black_35%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_35%)]"
                       />
-                      {/* Gradient overlay mask for seamless blend */}
-                      <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-neutral-900 via-neutral-900/60 to-transparent pointer-events-none" />
                     </div>
                   </div>
                 );
@@ -179,10 +177,3 @@ export default function ProjectShowcase() {
     </section>
   );
 }
-
-/// aaj bhee bohat sy log confuse hain about forex trading and some people consider it Halal lets debug this!
-// dekho boss forex trading main you are not buying any currency pair or gold or silver or any commoditiy simply
-// and still if you don't trust me toh google karlo! you are simply betting on the price of any commodity or currency
-// that if it will go up as you predicted or down as you predicted. then you will earn the profit.
-// so that means app us currency ke pair ko literally buy kar hee nahi rahy you dont have something to sell.
-// aap sirf bet kar rahy ho and in Islam you cannot do this app sabko ye maloom he. as simple as 2 + 2 = 4 and this is the core point why forex is considered haram

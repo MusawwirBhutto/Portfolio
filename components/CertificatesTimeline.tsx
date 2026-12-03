@@ -77,7 +77,7 @@ export default function CertificatesTimeline() {
   return (
     <section
       id="certifications"
-      className="relative z-20 bg-black py-16 md:py-28 border-t border-neutral-900 overflow-hidden"
+      className="relative z-20 bg-transparent py-16 md:py-28 border-t border-neutral-900 overflow-hidden"
     >
       {/* Subtle Background Radial Ambient Glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-blue-600/5 blur-[180px] rounded-full pointer-events-none" />

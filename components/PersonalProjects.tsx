@@ -53,7 +53,7 @@ const PERSONAL_PROJECTS: PersonalProject[] = [
 
 export default function PersonalProjects() {
   return (
-    <section className="relative py-24 md:py-32 bg-black z-20 overflow-hidden border-t border-neutral-900">
+    <section className="relative py-24 md:py-32 bg-transparent z-20 overflow-hidden border-t border-neutral-900">
       {/* Background Cyber-Grid Pattern */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.03]"

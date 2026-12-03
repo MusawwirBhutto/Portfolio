@@ -65,7 +65,7 @@ export default function TerminalCTA() {
   return (
     <section
       id="contact"
-      className="bg-neutral-950 py-24 sm:py-32 flex flex-col justify-center items-center px-4 sm:px-6 relative z-30 border-t border-neutral-900 overflow-hidden"
+      className="bg-transparent py-24 sm:py-32 flex flex-col justify-center items-center px-4 sm:px-6 relative z-30 border-t border-neutral-900 overflow-hidden"
     >
       {/* Subtle Ambient Radial Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-blue-600/5 blur-[160px] rounded-full pointer-events-none" />

@@ -56,7 +56,7 @@ export default function TechReactor() {
       filter: "grayscale(100%)",
       boxShadow: "0px 0px 0px rgba(0,0,0,0)",
     },
-    show: (tech: any) => ({
+    show: (tech: { color: string }) => ({
       opacity: 1,
       y: 0,
       rotateX: 0,
@@ -68,14 +68,14 @@ export default function TechReactor() {
   };
 
   return (
-    <section className="relative bg-neutral-950 border-t border-neutral-900 z-10 overflow-hidden">
+    <section className="relative bg-transparent border-t border-neutral-900 z-10 overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 py-24 md:py-32 relative z-20">
         <div className="text-center mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono font-medium">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
             NEURAL REACTOR
           </div>
-          <h2 className="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-neutral-400 tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight">
             Arsenal & Core Technologies
           </h2>
         </div>

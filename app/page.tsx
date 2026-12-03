@@ -25,10 +25,6 @@ const EASE_PREMIUM: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export default function Home() {
   const [splashComplete, setSplashComplete] = useState(false);
 
-  // Mouse tracking for animated radial glow bloom and 3D portrait tilt
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
   // Normalized mouse coordinates (-0.5 to 0.5) for parallax rotation
   const mouseNormX = useMotionValue(0);
   const mouseNormY = useMotionValue(0);
@@ -40,15 +36,8 @@ export default function Home() {
   const portraitRotateX = useTransform(mouseYSpring, [-0.5, 0.5], [12, -12]);
   const portraitRotateY = useTransform(mouseXSpring, [-0.5, 0.5], [-12, 12]);
 
-  // Spring glow positioning
-  const glowX = useSpring(mouseX, { stiffness: 100, damping: 24 });
-  const glowY = useSpring(mouseY, { stiffness: 100, damping: 24 });
-
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const { clientX, clientY } = e;
-    mouseX.set(clientX - 250);
-    mouseY.set(clientY - 250);
-
     const { innerWidth, innerHeight } = window;
     mouseNormX.set(clientX / innerWidth - 0.5);
     mouseNormY.set(clientY / innerHeight - 0.5);
@@ -70,34 +59,8 @@ export default function Home() {
       <main
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative min-h-screen bg-black overflow-hidden flex items-center justify-center selection:bg-blue-500 selection:text-white"
+        className="relative min-h-screen bg-transparent overflow-hidden flex items-center justify-center selection:bg-blue-500 selection:text-white"
       >
-        {/* ── Subtle Cyber-Grid Background (40px squares, opacity 0.05, radial vignette) ── */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.05]"
-          style={{
-            backgroundImage: `linear-gradient(to right, #42A5F5 1px, transparent 1px),
-                              linear-gradient(to bottom, #42A5F5 1px, transparent 1px)`,
-            backgroundSize: "40px 40px",
-            maskImage:
-              "radial-gradient(circle at center, black 40%, transparent 80%)",
-            WebkitMaskImage:
-              "radial-gradient(circle at center, black 40%, transparent 80%)",
-          }}
-        />
-
-        {/* ── Animated Mouse-Following Radial Glow (Cyan/Blue Bloom) ── */}
-        <motion.div
-          style={{
-            x: glowX,
-            y: glowY,
-          }}
-          className="fixed top-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-blue-600/20 via-sky-500/15 to-cyan-400/20 rounded-full blur-[120px] pointer-events-none z-0"
-        />
-
-        {/* Fixed Ambient Glow for Depth */}
-        <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
-
         {/* ── Main Content Grid ── */}
         <div className="max-w-7xl mx-auto min-h-screen px-6 py-20 flex flex-col lg:flex-row items-center justify-between gap-12 relative z-10 w-full">
           {/* ── Left Column: Profile & Typography ── */}
@@ -116,14 +79,14 @@ export default function Home() {
                     rotateY: portraitRotateY,
                     transformStyle: "preserve-3d",
                   }}
-                  className="w-32 h-32 md:w-36 md:h-36 rounded-3xl border border-blue-500/30 overflow-hidden relative shadow-2xl bg-neutral-900/60 backdrop-blur-xl group cursor-pointer transition-shadow hover:shadow-[0_15px_35px_-10px_rgba(59,130,246,0.3)] flex-shrink-0"
+                  className="w-32 h-32 md:w-40 md:h-40 rounded-2xl border border-white/10 ring-2 ring-blue-500/25 ring-offset-2 ring-offset-[#02030a] overflow-hidden relative shadow-[0_25px_60px_-20px_rgba(59,130,246,0.55)] bg-neutral-900/60 backdrop-blur-xl group cursor-pointer transition-shadow hover:shadow-[0_30px_70px_-20px_rgba(59,130,246,0.7)] flex-shrink-0"
                 >
                   <Image
                     src={getAssetPath("/musawwir-portrait.jpg")}
                     alt="Musawwir Bhutto"
                     fill
                     priority
-                    sizes="(max-width: 768px) 144px, 160px"
+                    sizes="(max-width: 768px) 128px, 160px"
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                   {/* Subtle glass reflection overlay on photo */}
@@ -149,21 +112,24 @@ export default function Home() {
             </div>
 
             {/* Headline & Subtitle */}
-            <div className="space-y-2.5">
-              <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight leading-[1.1] [text-shadow:0_0_35px_rgba(59,130,246,0.25)]">
+            <div className="space-y-3">
+              <h1
+                aria-label="Musawwir Bhutto"
+                className="text-3xl md:text-5xl font-black text-white tracking-tight"
+              >
                 Musawwir Bhutto
               </h1>
 
-              <h2 className="text-xl md:text-2xl font-bold bg-gradient-to-r from-sky-400 via-blue-300 to-sky-500 bg-clip-text text-transparent tracking-tight">
-                Mobile Architect & Flutter Specialist
+              <h2 className="font-[family-name:var(--font-subtitle)] text-sm md:text-base font-semibold uppercase tracking-[0.16em] md:tracking-[0.22em] text-blue-400">
+                Mobile Architect &amp; Flutter Specialist
               </h2>
             </div>
 
             {/* Description */}
             <p className="text-neutral-400 text-sm md:text-base max-w-xl leading-relaxed">
-              Engineering enterprise mobile systems with Clean Architecture,
-              declarative Riverpod state management, and butter-smooth 60 FPS
-              rendering engines.
+              Engineering enterprise mobile systems, building real products
+              with Clean Architecture, declarative Riverpod state management,
+              and butter-smooth 60 FPS rendering engines.
             </p>
 
             {/* Quick Metric Chips */}
@@ -176,6 +142,9 @@ export default function Home() {
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neutral-900/80 border border-neutral-800 text-xs font-mono text-neutral-300 shadow-sm hover:border-neutral-700 transition-colors">
                 🌊 Riverpod / Bloc
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neutral-900/80 border border-neutral-800 text-xs font-mono text-neutral-300 shadow-sm hover:border-neutral-700 transition-colors">
+                🔒 Secure Apps
               </span>
             </div>
 
@@ -227,11 +196,10 @@ export default function Home() {
             animate={splashComplete ? { opacity: 1, scale: 1, y: 0 } : {}}
             transition={{ duration: 1, delay: 0.25, ease: EASE_PREMIUM }}
           >
-            {/* Ambient Radial Blur behind phone */}
-            <div className="absolute w-80 h-[480px] bg-blue-600/15 blur-3xl rounded-full pointer-events-none" />
-
             {/* Architect Hub 3D Phone Stage */}
-            <InteractivePhone />
+            <div className="relative z-10">
+              <InteractivePhone />
+            </div>
           </motion.div>
         </div>
       </main>

@@ -211,23 +211,10 @@ export default function SkillsDeck() {
     <section
       id="skills"
       ref={containerRef}
-      className="relative md:min-h-[300vh] bg-black border-t border-neutral-900 z-10 pt-10 pb-24 md:py-32"
+      className="relative md:min-h-[300vh] bg-transparent border-t border-neutral-900 z-10 pt-10 pb-24 md:py-32"
     >
       {/* ── Sticky Viewport Shell ── */}
       <div className="md:sticky md:top-0 md:h-screen w-full flex flex-col items-center md:justify-center md:overflow-hidden px-4 sm:px-6 select-none">
-        {/* Subtle Cyber Grid Background */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.03]"
-          style={{
-            backgroundImage: `linear-gradient(to right, #42A5F5 1px, transparent 1px),
-                              linear-gradient(to bottom, #42A5F5 1px, transparent 1px)`,
-            backgroundSize: "40px 40px",
-          }}
-        />
-
-        {/* Ambient Center Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-blue-600/5 blur-[180px] rounded-full pointer-events-none" />
-
         {/* Section Header with generous margin-bottom */}
         <div className="text-center max-w-3xl mx-auto relative z-20 space-y-2 mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono font-medium">

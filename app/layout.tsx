@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Playfair_Display, Sora } from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/CustomCursor";
+import SpaceBackground from "@/components/SpaceBackground";
 
 const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-display",
+  subsets: ["latin"],
+});
+
+const sora = Sora({
+  variable: "--font-subtitle",
   subsets: ["latin"],
 });
 
@@ -15,9 +25,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased`}>
-      <body className="min-h-screen font-[family-name:var(--font-inter)] bg-black text-white">
-        <CustomCursor />
+    <html
+      lang="en"
+      className={`${inter.variable} ${playfair.variable} ${sora.variable} antialiased`}
+    >
+      <body className="min-h-screen font-[family-name:var(--font-inter)] bg-[#02030a] text-white">
+        <SpaceBackground />
         {children}
       </body>
     </html>

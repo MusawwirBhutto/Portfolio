@@ -1,17 +1,165 @@
 @import "tailwindcss";
 
-/* ── Base reset for cinematic dark portfolio ── */
+/* ── Base reset for cinematic space portfolio ── */
 html,
 body {
-  background: #000;
+  background-color: #02030a;
   color: #fff;
   overflow-x: clip;
   scroll-behavior: smooth;
 }
 
-/* Hide default OS cursor to enable custom Flutter cursor */
-* {
-  cursor: none !important;
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: var(--star-opacity, 0.8);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.08;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes shooting-star {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-38deg);
+    opacity: 0;
+  }
+  4% {
+    opacity: 0.9;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  32% {
+    transform: translate3d(-42vw, 32vw, 0) rotate(-38deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-42vw, 32vw, 0) rotate(-38deg);
+    opacity: 0;
+  }
+}
+
+@keyframes star-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-1.6%, -1.1%, 0);
+  }
+}
+
+@keyframes satellite-cross {
+  0% {
+    transform: translate3d(-18vw, 0, 0) rotate(-8deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: var(--sat-opacity, 0.6);
+  }
+  94% {
+    opacity: var(--sat-opacity, 0.6);
+  }
+  100% {
+    transform: translate3d(118vw, -4vh, 0) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes asteroid-drift {
+  0% {
+    transform: translate3d(-12vw, 4vh, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--rock-opacity, 0.4);
+  }
+  90% {
+    opacity: var(--rock-opacity, 0.4);
+  }
+  100% {
+    transform: translate3d(112vw, -6vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes asteroid-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.space-star {
+  animation-name: star-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity, transform;
+}
+
+.space-shooting-star {
+  width: 120px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #c7d2fe, #ffffff);
+  filter: drop-shadow(0 0 4px rgba(191, 219, 254, 0.9));
+  opacity: 0;
+  animation: shooting-star 9s ease-in infinite;
+  animation-delay: 2s;
+  will-change: transform, opacity;
+}
+
+.space-drift {
+  animation: star-drift 170s ease-in-out infinite;
+  will-change: transform;
+}
+
+.space-drift-reverse {
+  animation-direction: reverse;
+}
+
+.space-satellite {
+  animation: satellite-cross 100s linear infinite;
+  will-change: transform, opacity;
+}
+
+.space-satellite-reverse {
+  animation-direction: reverse;
+}
+
+.space-asteroid {
+  animation: asteroid-drift 120s linear infinite;
+  will-change: transform, opacity;
+}
+
+.space-asteroid-reverse {
+  animation-direction: reverse;
+}
+
+.space-asteroid-inner {
+  animation: asteroid-spin 12s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-star,
+  .space-drift,
+  .space-shooting-star {
+    animation: none;
+  }
+  .space-satellite,
+  .space-asteroid,
+  .space-asteroid-inner {
+    display: none;
+  }
+  .space-shooting-star {
+    opacity: 0;
+  }
 }
 
 @keyframes text-shimmer {

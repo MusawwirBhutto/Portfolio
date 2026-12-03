@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import SplashScreen from "@/components/SplashScreen";
 import InteractivePhone from "@/components/InteractivePhone";
+import AboutSection from "@/components/AboutSection";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import PersonalProjects from "@/components/PersonalProjects";
 import SkillsDeck from "@/components/SkillsDeck";
@@ -203,6 +204,9 @@ export default function Home() {
           </motion.div>
         </div>
       </main>
+
+      {/* ── About Section ── */}
+      <AboutSection />
 
       {/* ── 3D Card Deck Spread: Engineering Architecture ── */}
       <SkillsDeck />

@@ -25,7 +25,7 @@ const CERTIFICATES: CertificateItem[] = [
   {
     id: "git",
     title: "Version Control with Git",
-    issuer: "Meta • Coursera",
+    issuer: "Atlassian • Coursera",
     credentialDate: "Verified Credential",
     image: getAssetPath("/certificates/git.png"),
     badge: "Engineering Core",

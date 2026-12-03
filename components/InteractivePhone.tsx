@@ -191,50 +191,16 @@ export default function InteractivePhone() {
       onMouseLeave={handleMouseLeave}
     >
       <motion.div
-        style={{ x: card1X, y: card1Y }}
-        animate={{ y: [-4, 4, -4] }}
-        transition={{ y: { repeat: Infinity, duration: 4, ease: "easeInOut" } }}
-        className="pointer-events-none absolute -top-3 -left-8 z-30 flex items-center gap-3 rounded-2xl border border-white/10 bg-black/70 p-3 shadow-xl shadow-black/50 backdrop-blur-md sm:-left-16"
-      >
-        <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
-          <Zap className="h-4 w-4 fill-emerald-400" />
-        </div>
-        <div>
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs font-bold tracking-tight text-white">
-              60 FPS Locked
-            </span>
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-          </div>
-          <div className="font-mono text-[10px] text-neutral-400">
-            Raster: 16.6ms • Zero Jitter
-          </div>
-        </div>
-      </motion.div>
-
-      <motion.div
         style={{ x: card2X, y: card2Y }}
         animate={{ y: [4, -4, 4] }}
         transition={{ y: { repeat: Infinity, duration: 4.5, ease: "easeInOut" } }}
-        className="pointer-events-none absolute -bottom-3 -right-6 z-30 flex items-center gap-3 rounded-2xl border border-blue-500/20 bg-black/70 p-3 shadow-xl shadow-black/50 backdrop-blur-md sm:-right-14"
+        className="pointer-events-none absolute -bottom-3 -right-6 z-30 flex items-center gap-2.5 rounded-full border border-white/10 bg-black/75 px-4 py-2.5 shadow-xl shadow-black/50 backdrop-blur-md sm:-right-14 font-mono text-xs text-neutral-200 whitespace-nowrap"
       >
-        <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
-          <Layers className="h-4 w-4" />
-        </div>
-        <div>
-          <div className="flex items-center gap-1.5 text-xs font-bold tracking-tight text-white">
-            <span>Clean Arch + Riverpod</span>
-            <span className="rounded bg-blue-500/20 px-1.5 py-0.5 font-mono text-[10px] text-blue-400">
-              v3.0
-            </span>
-          </div>
-          <div className="font-mono text-[10px] text-neutral-400">
-            Enterprise Flutter Core
-          </div>
-        </div>
+        <span>1 deployed SaaS</span>
+        <span className="text-blue-400">·</span>
+        <span>3 remote internships</span>
+        <span className="text-blue-400">·</span>
+        <span>1st place, CodeStorm &apos;26</span>
       </motion.div>
 
       <motion.div

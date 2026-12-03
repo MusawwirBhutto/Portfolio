@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Sparkles, Box, Navigation } from "lucide-react";
 import { getAssetPath } from "@/utils/assetPath";
@@ -15,6 +16,7 @@ interface VIPProject {
   image: string;
   accent: string;
   badgeIcon: typeof Sparkles;
+  href?: string;
 }
 
 const VIP_PROJECTS: VIPProject[] = [
@@ -22,9 +24,9 @@ const VIP_PROJECTS: VIPProject[] = [
     id: "groomin",
     number: "01",
     title: "Groomin",
-    tagline: "AI Appointment Platform",
+    tagline: "Salon Booking Platform",
     description:
-      "AI-assisted salon appointment booking platform featuring conversational search and automated scheduling.",
+      "Salon booking app with separate customer and business interfaces. Built the Flutter frontend (Provider) with sign-up, login, and profile management, integrating REST APIs with a backend developer. Slot booking was not completed; the project is paused.",
     image: getAssetPath("/projects/groomin-vip.png"),
     accent: "#3B82F6",
     badgeIcon: Sparkles,
@@ -39,6 +41,7 @@ const VIP_PROJECTS: VIPProject[] = [
     image: getAssetPath("/projects/dinelens-vip.png"),
     accent: "#0EA5E9",
     badgeIcon: Box,
+    href: "/dinelens",
   },
   {
     id: "trackshaw",
@@ -146,13 +149,23 @@ export default function ProjectShowcase() {
 
                       {/* View Case Study Button */}
                       <div>
-                        <a
-                          href="#contact"
-                          className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(37,99,235,0.4)] hover:shadow-[0_0_35px_rgba(37,99,235,0.7)]"
-                        >
-                          <span>View Case Study</span>
-                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                        </a>
+                        {project.href ? (
+                          <Link
+                            href={project.href}
+                            className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(37,99,235,0.4)] hover:shadow-[0_0_35px_rgba(37,99,235,0.7)]"
+                          >
+                            <span>View Case Study</span>
+                            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                          </Link>
+                        ) : (
+                          <a
+                            href="#contact"
+                            className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(37,99,235,0.4)] hover:shadow-[0_0_35px_rgba(37,99,235,0.7)]"
+                          >
+                            <span>View Case Study</span>
+                            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                          </a>
+                        )}
                       </div>
                     </div>
 

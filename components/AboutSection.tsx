@@ -15,7 +15,7 @@ export default function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative rounded-3xl border border-white/10 bg-neutral-950/60 backdrop-blur-xl p-6 sm:p-10 md:p-12 overflow-hidden shadow-[0_25px_70px_-20px_rgba(37,99,235,0.25)]"
+          className="relative rounded-3xl border border-white/10 bg-neutral-950/90 p-6 sm:p-10 md:p-12 overflow-hidden shadow-[0_25px_70px_-20px_rgba(37,99,235,0.25)]"
         >
           {/* Subtle corner glow */}
           <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />

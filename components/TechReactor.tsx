@@ -95,7 +95,7 @@ export default function TechReactor() {
                 ],
               }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="relative z-30 w-32 h-32 rounded-full bg-gradient-to-br from-sky-400/25 via-blue-600/30 to-neutral-950/90 border border-sky-400/50 backdrop-blur-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+              className="relative z-30 w-32 h-32 rounded-full bg-gradient-to-br from-sky-400/25 via-blue-600/30 to-neutral-950/95 border border-sky-400/50 flex flex-col items-center justify-center gap-1.5 cursor-pointer"
             >
               <div className="absolute inset-0 rounded-full bg-sky-400/15 blur-xl pointer-events-none" />
               <SiFlutter className="text-5xl text-sky-400 drop-shadow-[0_0_16px_rgba(56,189,248,0.8)] relative z-10" />
@@ -160,7 +160,7 @@ export default function TechReactor() {
                             style={{
                               boxShadow: `0 0 26px -2px ${tech.color}99, inset 0 0 12px ${tech.color}33`,
                             }}
-                            className="w-16 h-16 rounded-full bg-neutral-950/85 border border-white/15 backdrop-blur-md flex flex-col items-center justify-center gap-0.5 cursor-pointer group transition-colors hover:border-white/35"
+                            className="w-16 h-16 rounded-full bg-neutral-950/95 border border-white/15 flex flex-col items-center justify-center gap-0.5 cursor-pointer group transition-colors hover:border-white/35"
                           >
                             <Icon
                               className="text-2xl transition-transform duration-300 group-hover:scale-110"

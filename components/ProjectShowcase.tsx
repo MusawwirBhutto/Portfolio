@@ -112,14 +112,14 @@ export default function ProjectShowcase() {
           <div className="w-full overflow-hidden">
             <motion.div
               style={{ x }}
-              className="flex gap-8 pl-6 lg:pl-16 w-max items-center"
+              className="flex gap-8 pl-6 lg:pl-16 w-max items-center will-change-transform"
             >
               {VIP_PROJECTS.map((project, index) => {
                 const BadgeIcon = project.badgeIcon;
                 return (
                   <div
                     key={project.id}
-                    className="w-[90vw] md:w-[75vw] h-auto md:h-[70vh] flex flex-col-reverse md:flex-row bg-neutral-900/80 backdrop-blur-xl border border-white/10 rounded-[40px] overflow-hidden shrink-0 shadow-2xl relative"
+                    className="w-[90vw] md:w-[75vw] h-auto md:h-[70vh] flex flex-col-reverse md:flex-row bg-neutral-900/95 border border-white/10 rounded-[40px] overflow-hidden shrink-0 shadow-2xl relative"
                   >
                     {/* Left Side (Content - 40%) */}
                     <div className="w-full md:w-[40%] flex flex-col justify-center p-6 md:p-16 z-10 shrink-0">

@@ -132,7 +132,7 @@ export default function CertificatesTimeline() {
                     isLeft
                       ? "md:right-1/2 md:mr-8 md:ml-0"
                       : "md:left-1/2 md:ml-8"
-                  } bg-neutral-900/60 backdrop-blur-md border border-white/10 rounded-2xl p-5 shadow-xl hover:border-blue-500/30 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all group`}
+                  } bg-neutral-900/90 border border-white/10 rounded-2xl p-5 shadow-xl hover:border-blue-500/30 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all group`}
                 >
                   {/* Certificate Image Frame */}
                   <div className="aspect-video relative w-full rounded-xl overflow-hidden bg-black/60 border border-white/5 mb-4">

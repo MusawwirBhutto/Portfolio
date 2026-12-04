@@ -86,7 +86,7 @@ export default function TerminalCTA() {
       </div>
 
       {/* ── The macOS Terminal Window ── */}
-      <div className="w-full max-w-3xl bg-black/90 backdrop-blur-xl border border-neutral-800 rounded-xl shadow-[0_0_50px_rgba(0,0,0,0.6)] overflow-hidden relative z-10">
+      <div className="w-full max-w-3xl bg-black/95 border border-neutral-800 rounded-xl shadow-[0_0_50px_rgba(0,0,0,0.6)] overflow-hidden relative z-10">
         {/* Terminal Header Bar */}
         <div className="h-11 px-4 flex items-center justify-between border-b border-neutral-800/80 bg-neutral-900/70 select-none">
           {/* Classic macOS Window Control Dots */}
